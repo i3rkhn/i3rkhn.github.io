@@ -1,0 +1,145 @@
+@import url(https://fonts.googleapis.com/css?family=Righteous);
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:600);
+@import url(https://fonts.googleapis.com/css?family=Dancing+Script);
+
+html {
+  min-height: 100%;
+}
+body {
+  min-height: 100vh;
+  background-color: #C850C0;
+  background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+  background-attachment: fixed;
+  font-family: 'Open Sans', sans-serif;
+  color: white;
+}
+
+*, *:before, *:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Hero: the original landing design, centered in the first screen */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.header {
+  display: inline-block;
+  color: white;
+  font-family: 'Righteous', serif;
+  text-align: center;
+  font-size: clamp(4rem, 17vw, 12rem);
+  text-shadow: 0.03em 0.03em 0 hsl(311deg 39% 50%);
+}
+.header:after {
+  position: absolute;
+  content: attr(data-shadow);
+  top: .06em; left: .06em;
+  z-index: -1;
+  text-shadow: none;
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 45%,
+      hsla(48,20%,90%,1) 45%,
+      hsla(48,20%,90%,1) 55%,
+      transparent 0
+    );
+  background-size: .05em .05em;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shad-anim 15s linear infinite;
+}
+
+@keyframes shad-anim {
+  0% {background-position: 0 0}
+  100% {background-position: 100% -100%}
+}
+
+/* Sub header */
+.sub-header {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.75rem, 6vw, 55px);
+  margin-left: -4em;
+  margin-top: -20px;
+}
+
+.sub-header p {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0;
+  color: white;
+}
+
+.sub-header .word {
+  position: absolute;
+  width: 7em;
+  opacity: 0;
+}
+
+.sub-header .letter {
+  display: inline-block;
+  position: relative;
+  float: left;
+  transform: translateZ(25px);
+  transform-origin: 50% 50% 25px;
+}
+
+.sub-header .letter.out {
+  transform: rotateX(90deg);
+  transition: transform 0.32s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+.sub-header .letter.behind {
+  transform: rotateX(-90deg);
+}
+
+.sub-header .letter.in {
+  transform: rotateX(0deg);
+  transition: transform 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sub-header .color-1 { color: #ffecb3; }
+.sub-header .color-2 { color: #ccf9ff; }
+
+/* Projects */
+.projects {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+.projects h2 {
+  font-family: 'Righteous', serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 1.25rem;
+  backdrop-filter: blur(6px);
+}
+
+.card img { width: 100%; border-radius: 8px; margin-bottom: .75rem; }
+.card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.card p { margin-bottom: 1rem; line-height: 1.4; }
+.card .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.card a { color: white; font-weight: 600; }
+.card .soon { opacity: .8; }

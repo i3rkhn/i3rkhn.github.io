@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+---
+
+<Layout title="IMRAN">
+  <section class="hero">
+    <h1 class="header" data-shadow="IMRAN!">IMRAN!</h1>
+
+    <div class="sub-header">
+      <p>Portfolio</p>
+      <p>
+        <span class="word color-1">in-progress.</span>
+        <span class="word color-2">Coming-Soon.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      {projects.map((p) => <ProjectCard {...p} />)}
+    </div>
+  </section>
+
+  <script is:inline src="/js/text.js"></script>
+</Layout>

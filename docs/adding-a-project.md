@@ -2,15 +2,19 @@
 
 1. Copy `projects/_template/` to `projects/<project-name>/`.
 2. Put everything the project needs inside that folder, including its own `package.json` if it has one.
-3. Add an entry to `assets/js/projects.json` (id, title, description, path, type, url, image).
-4. Put the project's thumbnail in `assets/images/projects/`.
-5. Open a pull request. Merging to `master` publishes the site.
+3. Add an entry to `site/src/data/projects.json` (id, title, description, type, url, source, image).
+4. Put the project's thumbnail in `site/public/images/projects/` and set `image` to `/images/projects/<file>`.
+5. Open a pull request. Merging to `master` builds and publishes the site.
 
 ## Project types
 
-- `static`: plain HTML/CSS/JS. GitHub Pages serves it at `https://i3rkhn.github.io/projects/<project-name>/`.
+- `static`: plain HTML/CSS/JS. Copy the built files into `site/public/projects/<project-name>/` to serve them at `https://i3rkhn.github.io/projects/<project-name>/`.
 - `node-server`: needs a server (for example Render or Fly.io). Set `url` to the deployed address.
 
-## Moving the portfolio to Astro or React later
+## Site structure
 
-Move `assets/` into the framework's `public/` or `src/` folder. `projects.json` can be imported as-is. Nothing in `projects/` needs to change.
+- `site/src/pages/`: pages. `index.astro` is the landing page.
+- `site/src/components/`: reusable pieces such as `ProjectCard.astro`.
+- `site/src/layouts/`: page shell.
+- `site/src/styles/`: CSS.
+- `site/public/`: files copied as-is (favicon, images, fonts, plain JS).
