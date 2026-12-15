@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  url?: string | null;
+  source?: string | null;
+  image?: string | null;
+}
+const { title, description, url, source, image } = Astro.props;
+---
+
+<article class="card">
+  {image && <img src={image} alt="" loading="lazy" />}
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <div class="links">
+    {url ? <a href={url}>Open</a> : <span class="soon">Live demo coming soon</span>}
+    {source && <a href={source}>Source</a>}
+  </div>
+</article>

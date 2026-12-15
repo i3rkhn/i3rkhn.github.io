@@ -1,0 +1,11 @@
+[
+  {
+    "id": "anywhere-notes",
+    "title": "Anywhere Notes",
+    "description": "Notes app with server-side accounts and sessions, usable from any device.",
+    "type": "node-server",
+    "url": null,
+    "source": "https://github.com/i3rkhn/i3rkhn.github.io/tree/master/projects/anywhere-notes",
+    "image": null
+  }
+]

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anywhere Notes</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 1rem; }
+  input, textarea, button { font: inherit; padding: .6rem; width: 100%; box-sizing: border-box; margin: .25rem 0; }
+  button { cursor: pointer; width: auto; }
+  .note { border: 1px solid #ccc; border-radius: 6px; padding: .5rem; margin: .5rem 0; display: flex; gap: .5rem; }
+  .note textarea { flex: 1; min-height: 4rem; }
+  .err { color: #b00020; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Anywhere Notes</h1>
+
+<section id="auth">
+  <input id="u" placeholder="username" autocomplete="username">
+  <input id="p" type="password" placeholder="password (8+ chars)" autocomplete="current-password">
+  <button id="login">Log in</button> <button id="register">Register</button>
+  <p class="err" id="err"></p>
+</section>
+
+<section id="app" hidden>
+  <header><strong id="who"></strong><button id="logout">Log out</button></header>
+  <button id="add">+ New note</button> <span id="status"></span>
+  <div id="notes"></div>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let notes = [], timer;
+
+async function api(path, method = 'GET', body) {
+  const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || 'request failed');
+  return data;
+}
+
+function render() {
+  $('notes').innerHTML = '';
+  for (const n of notes) {
+    const div = document.createElement('div'); div.className = 'note';
+    const ta = document.createElement('textarea'); ta.value = n.text;
+    ta.oninput = () => { n.text = ta.value; queueSave(); };
+    const del = document.createElement('button'); del.textContent = '✕';
+    del.onclick = () => { notes = notes.filter((x) => x !== n); render(); queueSave(); };
+    div.append(ta, del); $('notes').append(div);
+  }
+}
+
+function queueSave() {
+  $('status').textContent = 'Saving…';
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try { await api('/api/notes', 'PUT', { notes }); $('status').textContent = 'Saved'; }
+    catch (e) { $('status').textContent = 'Save failed: ' + e.message; }
+  }, 500);
+}
+
+async function enter(username) {
+  $('who').textContent = username;
+  $('auth').hidden = true; $('app').hidden = false;
+  notes = await api('/api/notes'); render();
+}
+
+async function auth(kind) {
+  $('err').textContent = '';
+  try { const r = await api('/api/' + kind, 'POST', { username: $('u').value, password: $('p').value }); await enter(r.username); }
+  catch (e) { $('err').textContent = e.message; }
+}
+
+$('login').onclick = () => auth('login');
+$('register').onclick = () => auth('register');
+$('add').onclick = () => { notes.unshift({ id: crypto.randomUUID(), text: '' }); render(); queueSave(); };
+$('logout').onclick = async () => { await api('/api/logout', 'POST'); location.reload(); };
+
+// Refresh when returning to the tab so edits from another device appear.
+document.addEventListener('visibilitychange', async () => {
+  if (!document.hidden && !$('app').hidden) { notes = await api('/api/notes'); render(); }
+});
+
+api('/api/me').then((r) => enter(r.username)).catch(() => {});
+</script>
+</body>
+</html>
