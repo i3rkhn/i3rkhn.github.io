@@ -1,0 +1,11 @@
+[
+  {
+    "id": "anywhere-notes",
+    "title": "Anywhere Notes",
+    "description": "Notes app with server-side accounts and sessions, usable from any device.",
+    "path": "projects/anywhere-notes/",
+    "type": "node-server",
+    "url": null,
+    "image": "assets/images/projects/anywhere-notes.png"
+  }
+]
