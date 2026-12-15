@@ -11,4 +11,4 @@ One-line description.
 ## Deploy
 
 - Type: `static` (served by GitHub Pages) or `node-server` (needs its own host)
-- URL: add it to `site/src/data/projects.json` once live.
+- URL: add it to the "Selected work" section of `site/index.html` once live.
