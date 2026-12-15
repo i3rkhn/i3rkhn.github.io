@@ -2,10 +2,9 @@
 
 This repo is the GitHub Pages user site `i3rkhn.github.io` plus a collection of projects.
 
-- The portfolio is an Astro project in `site/`. GitHub Actions builds `site/` and publishes `site/dist`.
-- The Pages source must be set to GitHub Actions in repo settings.
-- Portfolio assets live in `site/public/` (static files) and `site/src/` (styles, components, data). Do not put project code there.
+- The published portfolio is plain HTML/CSS in `site/`. GitHub Actions uploads `site/` as-is, with no build step.
+- Pages source must be set to GitHub Actions in repo settings.
+- `site/assets/` holds logos, icons and documents (CV, certificates) for the portfolio. Do not put project code there.
+- `site-astro/` is an unpublished Astro version. It is not deployed. Do not edit it unless asked to migrate.
 - Each project lives in its own folder under `projects/` and is self-contained, with its own dependencies and README.
-- Every project needs an entry in `site/src/data/projects.json`, the single source for the project list.
-- Start new projects from `projects/_template/`. Steps are in `docs/adding-a-project.md`.
 - The default branch is `master` and is published live. Work on a branch and open a pull request.
